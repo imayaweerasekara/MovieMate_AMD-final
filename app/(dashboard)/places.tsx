@@ -46,7 +46,7 @@ const Places = () => {
       const allPlaces = await getAllPlace();
       setPlaces(allPlaces);
     } catch (error) {
-      console.error("Error fetching places:", error);
+      console.error("Error fetching movie:", error);
     } finally {
       setFetchLoading(false);
     }
@@ -78,10 +78,10 @@ const Places = () => {
       // Refresh places list
       await fetchPlaces();
       
-      Alert.alert('Success', 'Place added successfully!');
+      Alert.alert('Success', 'Movie added successfully!');
     } catch (error) {
-      console.error('Error adding place:', error);
-      Alert.alert('Error', 'Failed to add place. Please try again.');
+      console.error('Error adding movie:', error);
+      Alert.alert('Error', 'Failed to add movie. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -115,10 +115,10 @@ const Places = () => {
       // Refresh places list
       await fetchPlaces();
       
-      Alert.alert('Success', 'Place updated successfully!');
+      Alert.alert('Success', 'Movie updated successfully!');
     } catch (error) {
-      console.error('Error updating place:', error);
-      Alert.alert('Error', 'Failed to update place. Please try again.');
+      console.error('Error updating movie:', error);
+      Alert.alert('Error', 'Failed to update movie. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -129,9 +129,9 @@ const Places = () => {
     await deletePlace(id);
     await fetchPlaces();
     // Optional: Show a success message (Toast or Alert)
-    console.log('Place deleted successfully!');
+    console.log('Movie deleted successfully!');
   } catch (error) {
-    console.error('Error deleting place:', error);
+    console.error('Error deleting movie:', error);
     // Optional: Show an error message
   }
 };
@@ -173,13 +173,13 @@ const Places = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Manage Places</Text>
-        <Text style={styles.subtitle}>Add, edit, and organize your places</Text>
+        <Text style={styles.title}>Manage Movie</Text>
+        <Text style={styles.subtitle}>Add, edit, and organize your movies</Text>
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => setAddModalVisible(true)}
         >
-          <Text style={styles.addButtonText}>+ Add Place</Text>
+          <Text style={styles.addButtonText}>+ Add Movie</Text>
         </TouchableOpacity>
       </View>
 
@@ -188,9 +188,9 @@ const Places = () => {
           <View style={styles.emptyIcon}>
             <Text style={styles.emptyIconText}>📍</Text>
           </View>
-          <Text style={styles.emptyTitle}>No places added yet</Text>
+          <Text style={styles.emptyTitle}>No movies added yet</Text>
           <Text style={styles.emptySubtitle}>
-            Tap "Add Place" to create your first place!
+            Tap "Add Movie" to create your first movie!
           </Text>
         </View>
       ) : (
@@ -257,13 +257,13 @@ const Places = () => {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>Add New Place</Text>
+            <Text style={styles.modalTitle}>Add New Movie</Text>
             
             <View style={styles.inputGroup}>
               <Text style={styles.inputLabel}>Title *</Text>
               <TextInput
                 style={styles.textInput}
-                placeholder="Enter place title"
+                placeholder="Enter movie name"
                 value={addTitle}
                 onChangeText={setAddTitle}
                 placeholderTextColor="#9CA3AF"
@@ -274,7 +274,7 @@ const Places = () => {
               <Text style={styles.inputLabel}>Description *</Text>
               <TextInput
                 style={[styles.textInput, styles.textArea]}
-                placeholder="Enter place description"
+                placeholder="Enter movie description"
                 value={addDescription}
                 onChangeText={setAddDescription}
                 multiline={true}
@@ -312,7 +312,7 @@ const Places = () => {
                 {loading ? (
                   <ActivityIndicator size="small" color="white" />
                 ) : (
-                  <Text style={styles.confirmButtonText}>Add Place</Text>
+                  <Text style={styles.confirmButtonText}>Add Movie</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -329,7 +329,7 @@ const Places = () => {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>Update Place</Text>
+            <Text style={styles.modalTitle}>Update Movie</Text>
             
             <View style={styles.inputGroup}>
               <Text style={styles.inputLabel}>Title *</Text>
@@ -384,7 +384,7 @@ const Places = () => {
                 {loading ? (
                   <ActivityIndicator size="small" color="white" />
                 ) : (
-                  <Text style={styles.confirmButtonText}>Update Place</Text>
+                  <Text style={styles.confirmButtonText}>Update Movie</Text>
                 )}
               </TouchableOpacity>
             </View>

@@ -29,7 +29,7 @@ const Home = () => {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#3B82F6" />
-        <Text style={styles.loadingText}>Loading places...</Text>
+        <Text style={styles.loadingText}>Loading movies...</Text>
       </View>
     );
   }
@@ -37,8 +37,8 @@ const Home = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>My Places</Text>
-        <Text style={styles.subtitle}>Discover amazing destinations</Text>
+        <Text style={styles.title}>My Movies</Text>
+        <Text style={styles.subtitle}>Find the best films, share your thoughts, and connect.</Text>
       </View>
       
       {places.length === 0 ? (
@@ -46,9 +46,9 @@ const Home = () => {
           <View style={styles.emptyIcon}>
             <Text style={styles.emptyIconText}>📍</Text>
           </View>
-          <Text style={styles.emptyTitle}>No places added yet</Text>
+          <Text style={styles.emptyTitle}>No movies added yet</Text>
           <Text style={styles.emptySubtitle}>
-            Go to Places tab to add your first place!
+            Go to Movies tab to add your first movie!
           </Text>
         </View>
       ) : (
